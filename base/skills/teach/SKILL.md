@@ -3,7 +3,7 @@ name: teach
 description: Teach a topic step by step along a learning path, with an exercise and a check question, and record the progress
 when_to_use: The user wants to learn a topic in order, continue a lesson, or do the next step - e.g. "teach u-boot", "next lesson", "continue u-boot", "teach u-boot 3". For one quick question use `/explain` instead.
 category: Documentation & Learning
-argument-hint: "TOPIC [STEP] (e.g. u-boot, u-boot 3)"
+argument-hint: "@TEACH_TOPICS@ [STEP]"
 allowed-tools: [Bash, Read, Grep, Glob, Edit, Write]
 ---
 
@@ -20,7 +20,8 @@ read-only: do not build, run or edit anything else. The exercise is for the user
 ## 1. Find the path and the progress
 
 - The path: `.claude/agent/data/teach/TOPIC.md` (steps: goal, where, exercise, check question).
-  No such file: list the topics in `.claude/agent/data/teach/` and stop.
+  No topic or no such file: list the topics in `.claude/agent/data/teach/` (one line each: the
+  topic and the title of its file) and stop.
 - The layer that has the path: `.claude/agent/layers` lists `PRIORITY NAME PATH`; the layer whose
   `PATH/data/teach/TOPIC.md` exists (the highest PRIORITY if several).
 - The progress file: `PATH/progress/TOPIC.md` in that layer repo (e.g.

@@ -3,7 +3,7 @@ name: recap
 description: Sum up what the user has learned on a topic, what is weak, and what comes next
 when_to_use: The user asks what they have learned, for a summary or a repetition before going on - e.g. "recap u-boot", "what do I know about u-boot", "summary of today", "repeat what we did".
 category: Documentation & Learning
-argument-hint: "TOPIC | today"
+argument-hint: "@TEACH_TOPICS@ | today"
 allowed-tools: [Bash, Read, Grep, Glob]
 ---
 
