@@ -86,7 +86,9 @@ check_depends() {
 	done < <(sorted_layers)
 }
 
-# .claude/settings.json: CLAUDE_CODE_DISABLE_MOUSE=1 (terminal copy/paste works); other settings kept
+# .claude/settings.json, only what is not set yet; other settings kept:
+#   env CLAUDE_CODE_DISABLE_MOUSE=1   the terminal selects text: drag, Ctrl+Shift+c, Ctrl+Shift+v
+#   tui "default"                     classic renderer: scroll with tmux copy mode (Ctrl-a [)
 claude_settings() {
 	local file=$1/.claude/settings.json
 
@@ -103,9 +105,18 @@ if os.path.exists(path):
 else:
     settings = {}
 
+changed = False
+
 env = settings.setdefault("env", {})
 if "CLAUDE_CODE_DISABLE_MOUSE" not in env:
     env["CLAUDE_CODE_DISABLE_MOUSE"] = "1"
+    changed = True
+
+if "tui" not in settings:
+    settings["tui"] = "default"
+    changed = True
+
+if changed:
     with open(path, "w") as f:
         f.write(json.dumps(settings, indent=2) + "\n")
     print("settings", path)

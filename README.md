@@ -35,7 +35,7 @@ yocto-new/
     ├── rules/LAYER/              # loaded by Claude Code in every session
     ├── agent/knowledge/LAYER/    # more material, read by the skills
     ├── agent/data/               # data files of the layers
-    └── settings.json             # mouse off: terminal copy/paste works
+    └── settings.json             # mouse off (terminal copy/paste), tui default (classic renderer)
 ```
 
 ## AI skills
