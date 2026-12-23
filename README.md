@@ -21,7 +21,8 @@ time, e.g.:
 ```sh
 mb-agent.sh init ~/fvp/yocto-new                  # 1. project + base layer
 cd ~/fvp/yocto-new
-mb-agent.sh add-layer ~/fvp/repos/mb-agent-fvp    # 2. adds the fvp layer
+mb-agent.sh add-layer ~/fvp/repos/mb-agent-yocto  # 2. adds the yocto layer
+mb-agent.sh add-layer ~/fvp/repos/mb-agent-fvp    # 3. adds the fvp layer (needs yocto)
 mb-agent.sh show-layers                           # the project's layers
 mb-agent.sh remove-layer fvp                      # if needed
 ```
