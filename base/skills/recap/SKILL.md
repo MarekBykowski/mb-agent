@@ -1,7 +1,7 @@
 ---
 name: recap
 description: Sum up what the user has learned on a topic, what is weak, and what comes next
-when_to_use: The user asks what they have learned, for a summary or a repetition before going on - e.g. "recap u-boot", "what do I know about u-boot", "summary of today", "repeat what we did".
+when_to_use: The user asks what they have learned on a /teach path, for a summary or a repetition before going on - e.g. "recap u-boot", "what do I know about u-boot", "summary of today", "repeat what we did". Only for /teach paths; for the steps list use `/teach TOPIC map`.
 category: Documentation & Learning
 argument-hint: "@TEACH_TOPICS@ | today"
 allowed-tools: [Bash, Read, Grep, Glob]
@@ -18,9 +18,9 @@ Read-only: do not edit, commit or run anything.
 ## 1. Sources
 
 - TOPIC: the path `.claude/agent/data/teach/TOPIC.md` and the progress file
-  `PATH/progress/TOPIC.md` of the layer that has the path (`.claude/agent/layers`: `PRIORITY NAME
+  `PATH/.learning/teach/TOPIC.md` of the layer that has the path (`.claude/agent/layers`: `PRIORITY NAME
   PATH`).
-- `today`: every `PATH/progress/*.md` line with today's date; the conversation so far; commits
+- `today`: every `PATH/.learning/teach/*.md` line with today's date; the conversation so far; commits
   of today in the forks (`.claude/rules/*/*.md` names them), e.g.
   `git -C REPO log --since=midnight --oneline --all`.
 - No progress yet: say so and offer `/teach TOPIC`.

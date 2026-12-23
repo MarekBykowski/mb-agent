@@ -77,7 +77,13 @@ skills/NAME/        # SKILL.md; replaces a lower layer's skill of the same NAME
 rules/*.md          # always in context: rules, the project map
 knowledge/*.md      # more material, read by the skills when needed
 data/               # files for the skills; a higher layer's file replaces a lower one's
+data/teach/TOPIC.md # a learning path for /teach TOPIC (and /teach TOPIC map, /recap TOPIC)
+data/learn/TOPIC.md # where /learn TOPIC checks its answers
+.learning/          # your progress and notes, written by /teach and /learn; ignored by git
 ```
+
+`.learning/` is in each layer's `.gitignore`: your progress stays on your machine and is never
+pushed. It is not copied to the project.
 
 In a `SKILL.md`, write other skills as `` `/name` ``: `init` and `update` add the prefix.
 

@@ -1,9 +1,9 @@
 ---
 name: teach
 description: Teach a topic step by step along a learning path, with an exercise and a check question, and record the progress
-when_to_use: The user wants to learn a topic in order, continue a lesson, or do the next step - e.g. "teach u-boot", "next lesson", "continue u-boot", "teach u-boot 3". For one quick question use `/explain` instead.
+when_to_use: The user wants to learn a topic in order, continue a lesson, do the next step, or see the road map of a path - e.g. "teach u-boot", "next lesson", "continue u-boot", "teach u-boot 3", "teach u-boot map". For a question of the user's own use `/learn` or `/explain` instead.
 category: Documentation & Learning
-argument-hint: "@TEACH_TOPICS@ [STEP]"
+argument-hint: "@TEACH_TOPICS@ [STEP | map]"
 allowed-tools: [Bash, Read, Grep, Glob, Edit, Write]
 ---
 
@@ -14,8 +14,10 @@ Arguments: $ARGUMENTS
 Run one lesson of a learning path: the next step the user has not done (or the step given), taught
 on this project's real code, with an exercise and a check question. Then record the result.
 
-The only file this skill writes is the progress file in the layer repo (step 1). Everything else is
-read-only: do not build, run or edit anything else. The exercise is for the user to do.
+The only file this skill writes is the progress file (step 1). Everything else is read-only: do
+not build, run or edit anything else. The exercise is for the user to do.
+
+`map` instead of a step: show the road map (see "Map") and stop.
 
 ## 1. Find the path and the progress
 
@@ -24,10 +26,12 @@ read-only: do not build, run or edit anything else. The exercise is for the user
   topic and the title of its file) and stop.
 - The layer that has the path: `.claude/agent/layers` lists `PRIORITY NAME PATH`; the layer whose
   `PATH/data/teach/TOPIC.md` exists (the highest PRIORITY if several).
-- The progress file: `PATH/progress/TOPIC.md` in that layer repo (e.g.
-  `~/fvp/repos/mb-agent-fvp/progress/u-boot.md`). Not the copy in `.claude/`: `mb-agent.sh update`
-  does not touch `progress/`, and the user commits it there. Missing: create it with the header
-  from the template at the end.
+- The progress file: `PATH/.learning/teach/TOPIC.md` in that layer repo (e.g.
+  `~/fvp/repos/mb-agent-fvp/.learning/teach/u-boot.md`). It is the user's own record: git ignores
+  it (`/.learning/` in the layer's `.gitignore`), so it is never committed or pushed.
+  `mb-agent.sh update` does not copy it. Missing: create it with the template at the end.
+- Before writing, check that git ignores it: `git -C PATH check-ignore -q .learning/teach/TOPIC.md`.
+  Not ignored: do not write; tell the user to add `/.learning/` to `PATH/.gitignore`.
 
 ## 2. Pick the step
 
@@ -55,7 +59,7 @@ Short, in this order:
 - Say what was right and fix what was not, with the source.
 - Record in the progress file (Edit): one line in the table for this step:
   date, step, `done` or `repeat`, and a few words: what was unclear, what to come back to.
-- Tell the user: the file changed is `PATH/progress/TOPIC.md`, not committed; they commit it.
+- Tell the user: the progress is in `PATH/.learning/teach/TOPIC.md` (ignored by git, local only).
 - Offer the next step in one line.
 
 ## What NOT to do
@@ -63,13 +67,35 @@ Short, in this order:
 - Do not teach more than one step at a time.
 - Do not quote a path or line without reading it first.
 - Do not edit the path file or anything outside the progress file.
+- Do not commit the progress file.
+
+## Map
+
+`/teach TOPIC map`: every step of the path (its `## N. Title` headings), with its status from the
+progress file (the last line for the step wins), then stop. Do not teach, do not write.
+
+```
+u-boot  (2/10 done)
+
+  ✔  1  Where U-Boot comes from here          2026-12-20
+  ↻  2  How U-Boot is started                 repeat
+  ▶  3  The first instructions: start.S ...   <- next
+  ·  4  board_init_f: before relocation
+  ...
+```
+
+`✔` done (with the date), `↻` repeat, `▶` the next step (as in "Pick the step"), `·` not started.
+Below the map, one line: `/teach TOPIC` for the next step, `/recap TOPIC` for a summary.
+
+`/teach map` without a topic: one line per topic in `.claude/agent/data/teach/`, e.g.
+`u-boot   2/10 done, next 3`.
 
 ## Progress file template
 
 ```markdown
 # Progress: TOPIC
 
-Written by /teach, read by /recap. The user commits it.
+Written by /teach, read by /teach map and /recap. Ignored by git: stays on this machine.
 
 | Date | Step | Status | Notes |
 |---|---|---|---|

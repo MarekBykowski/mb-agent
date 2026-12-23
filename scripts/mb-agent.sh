@@ -208,7 +208,8 @@ install_layers() {
 		rm -rf "$dest"
 		cp -r "${skill_src[$skill]}" "$dest"
 		add_prefix "$dest/SKILL.md" "$skill" "${!skill_src[@]}"
-		add_teach_topics "$dest/SKILL.md" "$agent/data/teach"
+		add_topics "$dest/SKILL.md" "@TEACH_TOPICS@" "$agent/data/teach"
+		add_topics "$dest/SKILL.md" "@LEARN_TOPICS@" "$agent/data/learn"
 		echo "skills/${SKILL_PREFIX:-}$skill" >> "$agent/installed"
 		echo "skill    $dest"
 	done
@@ -238,13 +239,13 @@ add_prefix() {
 	done
 }
 
-# SKILL.md: @TEACH_TOPICS@ becomes the topics in data/teach, e.g. "u-boot | bitbake",
-# so the argument hint of /teach and /recap shows what the layers teach
-add_teach_topics() {
-	local file=$1 dir=$2
+# SKILL.md: a placeholder becomes the topics in a data folder, e.g. @TEACH_TOPICS@ and
+# data/teach give "bitbake | u-boot", so the argument hint of /teach shows what the layers teach
+add_topics() {
+	local file=$1 placeholder=$2 dir=$3
 	local topics="" path
 
-	if ! grep -q "@TEACH_TOPICS@" "$file"; then
+	if ! grep -q "$placeholder" "$file"; then
 		return
 	fi
 	for path in "$dir"/*.md; do
@@ -258,7 +259,7 @@ add_teach_topics() {
 	if [[ -z $topics ]]; then
 		topics="TOPIC"
 	fi
-	sed -i "s/@TEACH_TOPICS@/$topics/" "$file"
+	sed -i "s/$placeholder/$topics/" "$file"
 }
 
 # PROJECT.conf: replace the LAYERS line with the given paths
