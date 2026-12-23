@@ -73,14 +73,14 @@ mb-agent.sh update
 
 A layer is a folder:
 ```
-LAYER.conf          # NAME, PRIORITY (higher wins), DEPENDS
-skills/NAME/        # SKILL.md; replaces a lower layer's skill of the same NAME
-rules/*.md          # always in context: rules, the project map
-knowledge/*.md      # more material, read by the skills when needed
-data/               # files for the skills; a higher layer's file replaces a lower one's
-data/teach/TOPIC.md # a learning path for /teach TOPIC (and /teach TOPIC map, /recap TOPIC)
-data/learn/TOPIC.md # where /learn TOPIC checks its answers
-.learning/          # your progress and notes, written by /teach and /learn; ignored by git
+LAYER.conf            # NAME, PRIORITY (higher wins), DEPENDS
+skills/NAME/          # SKILL.md; replaces a lower layer's skill of the same NAME
+rules/*.md            # always in context: rules, the project map
+knowledge/*.md        # more material, read by the skills when needed
+data/                 # files for the skills; a higher layer's file replaces a lower one's
+data/teach/TOPIC.md   # a learning path for /teach TOPIC (and /teach TOPIC map, /recap TOPIC)
+data/explain/TOPIC.md # where /explain checks answers on a topic outside the project (e.g. claude)
+.learning/            # your progress, written by /teach; ignored by git
 ```
 
 `.learning/` is in the layer repo's `.gitignore`: your progress stays on your machine and is never

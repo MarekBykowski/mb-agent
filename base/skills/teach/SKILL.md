@@ -1,7 +1,7 @@
 ---
 name: teach
 description: Teach a topic step by step along a learning path, with an exercise and a check question, and record the progress
-when_to_use: The user wants to learn a topic in order, continue a lesson, do the next step, or see the road map of a path - e.g. "teach u-boot", "next lesson", "continue u-boot", "teach u-boot 3", "teach u-boot map". For a question of the user's own use `/learn` or `/explain` instead.
+when_to_use: The user wants to learn a topic in order, continue a lesson, do the next step, or see the road map of a path - e.g. "teach u-boot", "next lesson", "continue u-boot", "teach u-boot 3", "teach u-boot map". For a question of the user's own use `/explain` instead.
 category: Documentation & Learning
 argument-hint: "@TEACH_TOPICS@ [STEP | map]"
 allowed-tools: [Bash, Read, Grep, Glob, Edit, Write]

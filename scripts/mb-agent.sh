@@ -209,7 +209,6 @@ install_layers() {
 		cp -r "${skill_src[$skill]}" "$dest"
 		add_prefix "$dest/SKILL.md" "$skill" "${!skill_src[@]}"
 		add_topics "$dest/SKILL.md" "@TEACH_TOPICS@" "$agent/data/teach"
-		add_topics "$dest/SKILL.md" "@LEARN_TOPICS@" "$agent/data/learn"
 		echo "skills/${SKILL_PREFIX:-}$skill" >> "$agent/installed"
 		echo "skill    $dest"
 	done

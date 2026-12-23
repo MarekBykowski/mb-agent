@@ -1,6 +1,6 @@
 # Topic: Claude Code, as the user runs it
 
-Questions on using Claude Code: keys, commands, settings, sessions, skills.
+Read by `/explain` for questions on using Claude Code: keys, commands, settings, sessions, skills.
 
 ## The user's setup
 
