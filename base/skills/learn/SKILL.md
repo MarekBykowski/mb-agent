@@ -26,10 +26,10 @@ run anything that changes the setup: say what the user can do.
 - The layer that has the topic: `.claude/agent/layers` lists `PRIORITY NAME PATH`; the layer whose
   `PATH/data/learn/TOPIC.md` exists (the highest PRIORITY if several).
 - The notes file: `PATH/.learning/learn/TOPIC.md` in that layer repo. It is the user's own record:
-  git ignores it (`/.learning/` in the layer's `.gitignore`), so it is never committed or pushed.
+  git ignores it (`.learning/` in the layer's `.gitignore`), so it is never committed or pushed.
   Missing: create it with the template at the end.
 - Before writing, check that git ignores it: `git -C PATH check-ignore -q .learning/learn/TOPIC.md`.
-  Not ignored: do not write; tell the user to add `/.learning/` to `PATH/.gitignore`.
+  Not ignored: do not write; tell the user to add `.learning/` to `PATH/.gitignore`.
 - Read the notes first: the question may have been answered before. Then say so, give the note,
   and check that it still holds.
 

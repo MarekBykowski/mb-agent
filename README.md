@@ -82,7 +82,7 @@ data/learn/TOPIC.md # where /learn TOPIC checks its answers
 .learning/          # your progress and notes, written by /teach and /learn; ignored by git
 ```
 
-`.learning/` is in each layer's `.gitignore`: your progress stays on your machine and is never
+`.learning/` is in the layer repo's `.gitignore`: your progress stays on your machine and is never
 pushed. It is not copied to the project.
 
 In a `SKILL.md`, write other skills as `` `/name` ``: `init` and `update` add the prefix.

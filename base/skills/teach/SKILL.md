@@ -28,10 +28,10 @@ not build, run or edit anything else. The exercise is for the user to do.
   `PATH/data/teach/TOPIC.md` exists (the highest PRIORITY if several).
 - The progress file: `PATH/.learning/teach/TOPIC.md` in that layer repo (e.g.
   `~/fvp/repos/mb-agent-fvp/.learning/teach/u-boot.md`). It is the user's own record: git ignores
-  it (`/.learning/` in the layer's `.gitignore`), so it is never committed or pushed.
+  it (`.learning/` in the layer's `.gitignore`), so it is never committed or pushed.
   `mb-agent.sh update` does not copy it. Missing: create it with the template at the end.
 - Before writing, check that git ignores it: `git -C PATH check-ignore -q .learning/teach/TOPIC.md`.
-  Not ignored: do not write; tell the user to add `/.learning/` to `PATH/.gitignore`.
+  Not ignored: do not write; tell the user to add `.learning/` to `PATH/.gitignore`.
 
 ## 2. Pick the step
 
